@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Suru! 💗</title>
+<meta name="description" content="A little surprise for someone special — Happy Birthday, Suru!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Ambient background layers -->
+<div class="bg-gradient" aria-hidden="true"></div>
+<div class="bg-glow glow-1" aria-hidden="true"></div>
+<div class="bg-glow glow-2" aria-hidden="true"></div>
+<div class="bg-glow glow-3" aria-hidden="true"></div>
+<div id="stars" aria-hidden="true"></div>
+<div id="fx-layer" aria-hidden="true"></div>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- Music toggle (always visible, top right) -->
+<button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle birthday music" aria-pressed="false" title="Birthday music">♪ <span id="music-label">Music off</span></button>
+
+<main>
+  <!-- ============ STAGE 1 : WELCOME ============ -->
+  <section id="welcome" class="stage stage-welcome">
+    <p class="eyebrow">A little surprise for someone special...</p>
+
+    <div class="photo-teaser" aria-label="Suru's photograph, wrapped for the surprise">
+      <div class="photo-frame photo-frame-small">
+        <img id="photo-teaser-img" src="assets/suru.jpg" alt="Suru" onerror="this.classList.add('img-missing'); this.removeAttribute('src');">
+        <div class="photo-fallback" aria-hidden="true"><span>S</span><small>Suru 💗</small></div>
+        <div class="gift-veil" aria-hidden="true"><span class="veil-bow">🎀</span><span class="veil-text">for you</span></div>
+      </div>
+      <div class="orbit-heart h1" aria-hidden="true">💗</div>
+      <div class="orbit-heart h2" aria-hidden="true">✿</div>
+      <div class="orbit-heart h3" aria-hidden="true">✦</div>
+    </div>
+
+    <h1 class="hello">Hey, Suru! <span class="heart-inline">💗</span></h1>
+    <p class="sub">Today is all about <strong>YOU!</strong></p>
+    <p class="hint">Someone made this just for you.<br>Tap the button when you're ready...</p>
+
+    <button id="birthday-btn" class="birthday-btn" type="button">
+      <span class="btn-cake" aria-hidden="true">🎂</span>
+      <span class="btn-text">HAPPY BIRTHDAY, SURU!</span>
+      <span class="btn-cake" aria-hidden="true">🎂</span>
+    </button>
+    <p class="tap-hint">✦ tap to open your surprise ✦</p>
+  </section>
+
+  <!-- ============ STAGE 2+ : CELEBRATION (hidden until click) ============ -->
+  <section id="celebration" class="stage stage-celebration" hidden>
+    <div id="birds" aria-hidden="true"></div>
+    <div id="balloons" aria-hidden="true"></div>
+
+    <h2 class="big-title"><span>HAPPY BIRTHDAY,</span><span class="title-name">SURU! 🎉</span></h2>
+    <p class="celebration-sub">Today, the world celebrates YOU! 💗</p>
+
+    <!-- Photo reveal -->
+    <figure class="photo-reveal" id="photo-reveal">
+      <div class="photo-frame photo-frame-big">
+        <img id="photo-main-img" src="assets/suru.jpg" alt="Suru — birthday girl" onerror="this.classList.add('img-missing'); this.removeAttribute('src');">
+        <div class="photo-fallback" aria-hidden="true"><span>S</span><small>Suru 💗</small></div>
+      </div>
+      <span class="flower f1" aria-hidden="true">🌸</span><span class="flower f2" aria-hidden="true">🌷</span>
+      <span class="flower f3" aria-hidden="true">💗</span><span class="flower f4" aria-hidden="true">✿</span>
+      <span class="flower f5" aria-hidden="true">✦</span><span class="flower f6" aria-hidden="true">💗</span>
+      <figcaption>Today, the world celebrates YOU! 💗</figcaption>
+    </figure>
+
+    <!-- Cake -->
+    <div class="cake-wrap" id="cake-wrap">
+      <p class="cake-title">Make a wish, then tap the candles to blow them out 🕯️</p>
+      <div class="cake" id="cake" role="button" tabindex="0" aria-label="Birthday cake — tap to blow out the candles">
+        <div class="candles">
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+        </div>
+        <div class="cake-top"><span>💗 🎂 💗</span></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <button id="blow-btn" class="soft-btn" type="button">Blow out the candles 🕯️</button>
+      <p id="wish-granted" class="wish-granted" hidden>May all your wishes come true! ✨</p>
+    </div>
+
+    <!-- Message card -->
+    <article class="message-card" id="message-card">
+      <p class="message-heading">A little message from me to you...</p>
+      <div id="message-lines" class="message-lines" aria-live="polite"></div>
+      <button id="read-all-btn" class="read-all-btn" type="button">Read all message ↓</button>
+      <span class="card-deco d1" aria-hidden="true">🌸</span><span class="card-deco d2" aria-hidden="true">💗</span>
+      <span class="card-deco d3" aria-hidden="true">✿</span><span class="card-deco d4" aria-hidden="true">✦</span>
+    </article>
+
+    <!-- Make a wish -->
+    <div class="wish-wrap">
+      <button id="wish-btn" class="wish-btn" type="button">MAKE A WISH ✨</button>
+      <p id="wish-text" class="wish-text" hidden>May Allah make all your beautiful dreams come true, Suru! 💗</p>
+    </div>
+
+    <!-- Final -->
+    <footer class="final" id="final">
+      <p class="final-love">Made with a little love, just for you. 💗</p>
+      <p class="final-line">Stay happy. Stay blessed. Keep shining, Suru!</p>
+      <p class="final-ps">P.S. No matter how old you get, you're still my buddy! 😂💗</p>
+      <button id="replay-btn" class="soft-btn" type="button">Replay the celebration 🎉</button>
+    </footer>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<audio id="birthday-audio" src="assets/birthday-music.mp3" preload="none" loop></audio>
+<script src="script.js"></script>
+</body>
+</html>
